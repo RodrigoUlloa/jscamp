@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <title>DevJobs - Empleos</title>
+  <meta charset="UTF-8" />
+  <meta name="description" content="Listado con empleos y filtros para encontrar el trabajo de tus sueños.">
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script type="module">
+    import React from 'https://esm.sh/react?dev';
+    import ReactDOM from 'https://esm.sh/react-dom/client?dev';
+
+    window.React = React;
+    window.ReactDOM = ReactDOM;
+  </script>
+
+
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+
+    // componente de react
+    function JobCard({ data, titulo, empresa, ubicacion, descripcion}){
+      const [isApplied, setIsApplied] = React.useState(false)
+
+      console.log('render')
+
+      function handleClick(){
+        setIsApplied(!isApplied)
+      }
+
+      const text = isApplied ? 'Aplicado' : 'Aplicar'
+      const buttonClass = isApplied ? 'is-applied' : ''
+      const isAppliedText = isApplied ? 'Si' : 'No'
+
+      return (
+        <article 
+          className="job-listing-card"
+        >
+          <div>
+            <h3>{titulo}</h3>
+            <small>{empresa} | {ubicacion} - ¿He aplicado? {isAppliedText}</small>
+            <p>{descripcion}</p>
+          </div>
+          <button 
+            
+            className={`button-apply-job `}
+            onClick={handleClick}
+          >
+            {text}
+          </button>
+        </article>
+      )
+    }
+
+    function App(){
+      return (
+        <div className="job-listings">
+          <JobCard
+            titulo="Desarrollador/a Fronted React.js"
+            empresa="Tech Solutions"
+            ubicacion="Remoto"
+            descripcion="Buscamos un desarrollador/a frontend con experencia en React.js para unirse a nuestro equipo dinamico"
+            data={{ modalidad: "remoto", nivel: "junior", technology: "react" }}
+          />
+          <JobCard
+            titulo="Ingeniero/a de Software React.js"
+            empresa="Innovatech"
+            ubicacion="Madrid, España"
+            descripcion="Únete a nuestro equipo como ingeniero/a de software especializado en React para desarrollar aplicaciones web innovadoras"
+          />
+          <JobCard
+            titulo="Desarrollador/a Web Junior"
+            empresa="StartUp XYZ"
+            ubicacion="Barcelona, España"
+            descripcion="Oportunidad para desarrolladores/as web junior con conocimientos en Reach.js. Crece con nostros en un entorno startup"
+          />
+        </div>
+      )
+    }
+
+
+    const rootEl = document.getElementById('root');
+    const root = ReactDOM.createRoot(rootEl);
+    root.render(<App />);
+
+  </script>
+
+</head>
+
+<body>
+  <header>
+    <h1>
+      <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <polyline points="16 18 22 12 16 6"></polyline>
+        <polyline points="8 6 2 12 8 18"></polyline>
+      </svg>
+      DevJobs
+    </h1>
+
+    <nav>
+      <!-- <a href="">
+        Inicio
+      </a> -->
+      <a href="">Empleos</a>
+    </nav>
+
+    <div>
+      <devjobs-avatar service="x" username="midudev" size="32"></devjobs-avatar>
+    </div>
+  </header>
+
+  <main>
+    <section class="jobs-search">
+      <h1>React js, primeros pasos</h1>
+      
+    </section>
+
+    <section>
+      <h2>Empleos disponibles</h2>
+      <div id="root"></div>
+    </section>
+  </main>
+
+  <footer style="padding-bottom: 2000px;">
+    <small>&copy; 2026 DevJobs. Todos los derechos reservados.</small>
+  </footer>
+</body>
+
+</html>
