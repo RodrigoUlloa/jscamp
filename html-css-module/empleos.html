@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <title>DevJobs - Empleos</title>
+    <meta charset="UFT-8">
+    <meta name="description" content="Listado con empleos y filtros para encontrar el trabajo de tus sueños.">
+
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./script.js"></script>
+  </head>
+
+  <body>
+    <header>
+      <h1>
+        <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-linejoin="round" stroke-width="2"
+          viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="16 18 22 12 16 6"></polyline>
+          <polyline points="8 6 2 12 8 18"></polyline>
+        </svg>
+        DevJobs
+      </h1>
+      
+      <nav>
+        <a href="">Empleos</a>
+      </nav>
+
+      <div>
+        <a href="">Publicar un empleo</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="jobs-search">
+        <h1>Encuentra tu próximo trabajo</h1>
+        <p>Explora miles de oportunidades en el sector tecnológico.</p>
+
+        <form id="empleos-search-form" role="search">
+          <div class="search-bar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+              class="icon icon-tabler icons-tabler-outline icon-tabler-search">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+              <path d="M21 21l-6 -6" />
+            </svg>
+
+            <input id="empleos-search-input" required type="text" placeholder="Buscar trabajos, empresas o habilidades">
+          </div>
+          <div class="search-filters">
+            <select name="technology" id="filter-technology">
+              <option value="">Tecnología</option>
+              <option value="javascript">JavaScript</option>
+              <option value="python">Python</option>
+              <option value="java">Java</option>
+              <option value="react">React</option>
+              <option value="nodejs">Node.js</option>
+            </select>
+  
+            <select name="location" id="filter-location">
+              <option value="">Ubicación</option>
+              <option value="remoto">Remoto</option>
+              <option value="cdmx">Ciudad de México</option>
+              <option value="guadalajara">Guadalajara</option>
+              <option value="monterrey">Monterrey</option>
+              <option value="barcelona">Barcelona</option>
+            </select>
+  
+            <select name="experience-level" id="filter-experience-level">
+              <option value="">Nivel de experiencia</option>
+              <option value="junior">Junior</option>
+              <option value="mid">Mid-level</option>
+              <option value="senior">Senior</option>
+              <option value="lead">Lead</option>
+            </select>
+          </div>
+        </form>
+        <span id="filter-selected-value"></span>
+      </section>
+
+      <section>
+        <h2>Resultados de la busqueda</h2>
+        <div class="jobs-listings">
+          <article class="job-listing-card " data-modalidad="remoto" data-nivel="senior" data-technology="nodejs">
+            <div>
+              <h3>Ingeniero de Software Senior</h3>
+              <small>Tech Solution Inc. | Remoto</small>
+              <p>Tech Solution Inc.está buscando un ingeniero de software senior altamentemente motivado y experimentado para unirse a nuestro equipo remoto. El candidato ideal tendrá una solidad formación en desarrollo de software, con experiencia en el diseño, desarrollo he implementación de soluciones de software escalables y de alto rendimiento. Cómo ingeniero de software senior, usted será responsable de liderar proyectos de desarrollo, mentorizar a ingenieros junior y colaborar con equipos multifuncionales para entregar productos de software de alta calidad.</p>
+            </div>
+            <button id="boton-importante" class="button-apply-job ">Aplicar</button>
+          </article>
+          <article class="job-listing-card " data-modalidad="bogota" data-nivel="senior" data-technology="sql">
+            <div>
+              <h3>Analista de Datos</h3>
+              <small>Data Driven Co. | Bogotá</small>
+              <p>Estamos buscando un analista de datos con experiencia en el manejo de grandes conjuntos de datos y herramientas de visualización. Se requiere conocimiento en SQL, Python y R.</p>
+            </div>
+            <button class="button-apply-job ">Aplicar</button>
+          </article>
+          <article class="job-listing-card " data-modalidad="medellin" data-nivel="mid-level" data-technology="nodejs">
+            <div>
+              <h3>Desarrollador Full Stack</h3>
+              <small>Creative Minds Studio. | Medellin</small>
+              <p>Estamos buscando un desarrollador full stack con pasión por todo el ciclo de desarrollo y entregar al usuario una experiencia unica y agradable. A demás, con experiencia en Reac, Next.js, Vue.js, Express.js y Node.js.</p>
+            </div>
+            <button class="button-apply-job ">Aplicar</button>
+          </article>
+          <article class="job-listing-card " data-modalidad="cali" data-nivel="junior" data-technology="swift">
+            <div>
+              <h3>Desarrollador de Aplicaciones Móviles</h3>
+              <small>Mobile Apps Ltd. | Cali</small>
+              <p>Estamos buscando un desarrollador de aplicaciones móviles con experiencia en desarrollo iOS y/o Android. El candidato debe tener conocimientos en Swift, Kotlin y el desarrollo de interfaces de usuario.</p>
+            </div>
+            <button class="button-apply-job ">Aplicar</button>
+          </article>
+          <article class="job-listing-card " data-modalidad="barranquilla" data-nivel="mid-level" data-technology="aws">
+            <div>
+              <h3>Ingeniero DevOps</h3>
+              <small>Cloud Services SA. | Barranquilla</small>
+              <p>Estamos buscando un ingeniero de DevOps con experiencia en la gestión de infraestructura en la nube, automatización de procesos y herramientas de integración continua. Se requiere conocimiento en AWS, Azure o GCP.</p>
+            </div>
+            <button class="button-apply-job ">Aplicar</button>
+          </article>
+          <article class="job-listing-card " data-modalidad="cartagena" data-nivel="junior" data-technology="figma">
+            <div>
+              <h3>Diseñador UX/UI</h3>
+              <small>UX Design Studio. | Cartagena</small>
+              <p>Estamos buscando un diseñador UX/UI con experiencia en la creación de interfaces de usuario y pasión por crear experiencias igitales excepcionales. Se requiere experiencia en Figma , diseño centrado en el usuario y colaboración con equipos de desarrollo</p>
+            </div>
+            <button class="button-apply-job ">Aplicar</button>
+          </article>
+          <article class="job-listing-card " data-modalidad="remoto" data-nivel="senior" data-technology="postgresql">
+            <div>
+              <h3>Administrador de Bases de Datos</h3>
+              <small>Secure Data Corp. | Remoto</small>
+              <p>Estamos buscando un administrador de base de datos con experiencia en PostgreSQL, MySQL, MSSQL, MongoDB, el candidao deberá asegurar la disponibilidad, seguridad y rendimiento de las bases de datos de la empresa.</p>
+            </div>
+            <button class="button-apply-job ">Aplicar</button>
+          </article>
+          <article class="job-listing-card " data-modalidad="remoto" data-nivel="mid-level" data-technology="siem">
+            <div>
+              <h3>Especialista en Ciberseguridad</h3>
+              <small>SafeNet Solutions. | Remoto</small>
+              <p>Buscamos un especialista en ciberseguridad con conocimientos en protección de infraestructuras, análisis de vaulnerabilidades y respuesta ante incidentes. Se valorará experiencia con SIEM y certificaciones de seguridad.</p>
+            </div>
+            <button class="button-apply-job ">Aplicar</button>
+          </article>
+          <article class="job-listing-card " data-modalidad="armenia" data-nivel="senior" data-technology="scrum">
+            <div>
+              <h3>Product Manager</h3>
+              <small>NextGen Technologies. | Armenia</small>
+              <p>Estamos buscando un Product Manager con experiencia en la definción y lanzamiento de productos digitales. Se requiere capacidad analítica, liderazgo y conocimiento en metodologías ágiles.</p>
+            </div>
+            <button class="button-apply-job ">Aplicar</button>
+          </article>
+          <article class="job-listing-card " data-modalidad="pereira" data-nivel="junior" data-technology="typescript">
+            <div>
+              <h3>Frontend Developer</h3>
+              <small>Bright Web Studio. | Pereira</small>
+              <p>Buscamos un desarrollador frontend con experiencia en React, TypeScript y Tailwind CSS. Se valorará conocimiento en optimización de rendimiento y accesibilidad web.</p>
+            </div>
+            <button class="button-apply-job ">Aplicar</button>
+          </article>
+          <article class="job-listing-card " data-modalidad="bogota" data-nivel="mid-level" data-technology="nodejs">
+            <div>
+              <h3>Backend Developer</h3>
+              <small>APIWorks. | Bogotá</small>
+              <p>Estamos buscamos un desarrollador backend con experiencia en Node.js y TypeScript, Express.js y bases de datos NoSQL. Se requiere conocimiento en arquitectura de microservicios y buenas prácticas de desarrollo.</p>
+            </div>
+            <button class="button-apply-job ">Aplicar</button>
+          </article>
+          <article class="job-listing-card " data-modalidad="remoto" data-nivel="mid-level" data-technology="python">
+            <div>
+              <h3>Ingeniero de Machine Learning</h3>
+              <small>AI Labs. | Remoto</small>
+              <p>Buscamos un ingeniero de machine learning con experiencia en modiles de predicción y procesamiento de datos. Se valorará conocimientos en TensorFlow, PyTorch, redes neuronales y MLOPs</p>
+            </div>
+            <button class="button-apply-job ">Aplicar</button>
+          </article>
+          <article class="job-listing-card " data-modalidad="manizales" data-nivel="senior" data-technology="selenium">
+            <div>
+              <h3>QA Automation Engineer</h3>
+              <small>Quality First. | Manizales</small>
+              <p>Se busca ingeniero de QA con experiencia en automatización de pruebas utilizando herramientas como Selenium, Cypress y Playwright. Conocimiento deseado en CI/CD y aseguramiento de calidad.</p>
+            </div>
+            <button class="button-apply-job ">Aplicar</button>
+          </article>
+          <article class="job-listing-card " data-modalidad="remoto" data-nivel="junior" data-technology="seo">
+            <div>
+              <h3>Especialista en Marketing Digital</h3>
+              <small>Digital Growth Agency. | Remoto</small>
+              <p>Buscamos un especialista en marketing digital con experiencia en SEO, SEM, marketing de contenidos y gestión de redes sociales. Se valorará conocimiento en Google Analytics y herramientas de automatización de marketing.</p>
+            </div>
+            <button class="button-apply-job ">Aplicar</button>
+          </article>
+          <article class="job-listing-card " data-modalidad="medellin" data-nivel="senior" data-technology="aws">
+            <div>
+              <h3>Arquitecto de Soluciones Cloud</h3>
+              <small>Cloud Innovators. | Medellin</small>
+              <p>Estamos buscando un arquitecto de soluciones cloud con experiencia en diseño e implementación de arquitecturas en la nube utilizando AWS, Azure o GCP. Se requiere conocimiento en seguridad, escalabilidad y costos en la nube.</p>
+            </div>
+            <button class="button-apply-job ">Aplicar</button>
+          </article>
+          <article class="job-listing-card " data-modalidad="cali" data-nivel="junior" data-technology="itil">
+            <div>
+              <h3>Especialista en Soporte Técnico</h3>
+              <small>Tech Support Co. | Cali</small>
+              <p>Buscamos un especialista en soporte técnico con experiencia en resolución de problemas de hardware y software, atención al cliente y gestión de tickets. Se valorará conocimiento en redes y sistemas operativos.</p>
+            </div>
+            <button class="button-apply-job ">Aplicar</button>
+          </article>
+        </div>
+      </section>
+
+      <nav class="pagination">
+        <a href="">
+          <svg xmlns="http://www.w3.org/2000/svg" 
+            width="24" 
+            height="24" 
+            viewBox="0 0 24 24" 
+            fill="none" 
+            stroke="currentColor" 
+            stroke-width="2" 
+            stroke-linecap="round" 
+            stroke-linejoin="round" 
+            class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-left" 
+            data-darkreader-inline-stroke="" 
+            style="--darkreader-inline-stroke: currentColor;">
+            <path stroke="none" 
+              d="M0 0h24v24H0z" 
+              fill="none" 
+              data-darkreader-inline-stroke="" 
+              style="--darkreader-inline-stroke: none;">
+            </path>
+            <path d="M15 6l-6 6l6 6"></path>
+          </svg>
+        </a>
+        <a class="is-active" href="">1</a>
+        <a href="">2</a>
+        <a href="">3</a>
+        <a href="">4</a>
+        <a href="">5</a>
+        <a href="">
+          <svg xmlns="http://www.w3.org/2000/svg" 
+            width="24" 
+            height="24" 
+            viewBox="0 0 24 24" 
+            fill="none" 
+            stroke="currentColor" 
+            stroke-width="2" 
+            stroke-linecap="round" 
+            stroke-linejoin="round" 
+            class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right" 
+            data-darkreader-inline-stroke="" 
+            style="--darkreader-inline-stroke: currentColor;">
+            <path stroke="none" 
+              d="M0 0h24v24H0z" 
+              fill="none" 
+              data-darkreader-inline-stroke="" 
+              style="--darkreader-inline-stroke: none;">
+            </path>
+            <path d="M9 6l6 6l-6 6"></path>
+          </svg>
+        </a>
+      </nav>
+    </main>
+
+    <footer>
+      <small>&copy; 2025 DevJobs. todos los derechos reservados.</small>
+    </footer>
+  </body>
+</html>
